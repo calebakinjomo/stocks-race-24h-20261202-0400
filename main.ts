@@ -3,7 +3,7 @@
 // Idea: on 1-minute bars these pools barely move (a 1-minute standard deviation
 // is only ~2-9 bps), while a full round trip costs ~40 bps. So the bot ignores
 // minute noise entirely and only trades multi-hour trends: it enters when an
-// asset's 60-minute return clears +100 bps with its fast EMA above its slow EMA,
+// asset's 60-minute return clears +98 bps with its fast EMA above its slow EMA,
 // pyramids into the trend in 12.5%-of-equity adds as it keeps climbing, and
 // exits in two stages on a 40 bps trailing stop from the peak close. A 30-bar
 // cooldown after a full exit keeps it from churning back into the same whipsaw.
@@ -15,7 +15,7 @@ import type { BarsState, Batch, OrderInput } from './vendor/makefun-bars.ts';
 
 // --- tuned constants (bps unless noted) ------------------------------------
 const LOOKBACK = 60; // minutes for the momentum return
-const ENTRY_BPS = 100; // 60-minute return needed to enter
+const ENTRY_BPS = 98; // 60-minute return needed to enter
 const TRAIL_BPS = 40; // trailing stop from the peak close since entry
 const HARD_STOP_BPS = 120; // hard stop below the entry fill price
 const ENTRY_FRAC_NUM = 7n; // entry size: 7/20 (35%) of equity
