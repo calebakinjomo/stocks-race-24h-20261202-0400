@@ -97,6 +97,11 @@ await runBars({
       const symbol = bar.symbol;
       const a = assetState(symbol);
       const close = Number(bar.c);
+      if (!(close > 0)) continue; // corrupt/empty bar (zero or non-numeric close):
+      // it must not reach the indicators — a zero close would drag both EMAs
+      // toward 0 and make bpsMove divide by zero (ret60 = Infinity), which
+      // could trigger a spurious entry. The bar is dropped and the symbol's
+      // state is left exactly as it was for that minute.
       a.closes.push(close);
       if (a.closes.length === 1) {
         a.emaFast = close;
